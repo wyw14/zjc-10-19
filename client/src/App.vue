@@ -20,6 +20,13 @@
       >
         历史记录
       </button>
+      <button
+        class="tab-btn"
+        :class="{ active: currentTab === 'report' }"
+        @click="currentTab = 'report'; loadReport()"
+      >
+        使用报告
+      </button>
     </div>
 
     <div v-if="loading || !todayData" class="loading">加载中...</div>
@@ -39,6 +46,12 @@
       @next-month="nextMonth"
     />
 
+    <ReportView
+      v-else-if="currentTab === 'report'"
+      :report="reportData"
+      :loading="reportLoading"
+    />
+
     <div v-if="toast.show" class="toast" :class="{ error: toast.isError }">
       {{ toast.message }}
     </div>
@@ -49,6 +62,7 @@
 import { ref, reactive, onMounted, watch } from 'vue'
 import TodayView from './components/TodayView.vue'
 import HistoryView from './components/HistoryView.vue'
+import ReportView from './components/ReportView.vue'
 
 const currentTab = ref('today')
 const loading = ref(false)
@@ -56,6 +70,8 @@ const submitting = ref(false)
 const todayData = ref(null)
 const history = ref(null)
 const historyLoading = ref(false)
+const reportData = ref(null)
+const reportLoading = ref(false)
 
 const toast = reactive({
   show: false,
@@ -147,6 +163,21 @@ function nextMonth() {
     viewMonth.value++
   }
   loadHistory()
+}
+
+async function loadReport() {
+  reportLoading.value = true
+  try {
+    const res = await fetch('/api/report')
+    const json = await res.json()
+    if (json.success) {
+      reportData.value = json.data
+    }
+  } catch (e) {
+    showToast('加载报告失败', true)
+  } finally {
+    reportLoading.value = false
+  }
 }
 
 onMounted(() => {

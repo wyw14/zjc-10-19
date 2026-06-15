@@ -443,3 +443,271 @@ body {
     opacity: 1;
   }
 }
+
+.report-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.report-header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 6px;
+}
+
+.report-subtitle {
+  color: #718096;
+  font-size: 0.95rem;
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.report-stat-card {
+  padding: 22px 16px;
+  border-radius: 14px;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.report-stat-card:hover {
+  transform: translateY(-3px);
+}
+
+.report-stat-card.purple {
+  background: linear-gradient(135deg, #e9d8fd 0%, #d6bcfa 100%);
+}
+
+.report-stat-card.green {
+  background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
+}
+
+.report-stat-card.orange {
+  background: linear-gradient(135deg, #feebc8 0%, #fbd38d 100%);
+}
+
+.report-stat-card.blue {
+  background: linear-gradient(135deg, #bee3f8 0%, #90cdf4 100%);
+}
+
+.report-stat-icon {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.report-stat-num {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2d3748;
+  line-height: 1.2;
+}
+
+.report-stat-label {
+  font-size: 0.82rem;
+  color: #4a5568;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.usage-bar-section {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f7fafc;
+  border-radius: 14px;
+}
+
+.usage-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 0.95rem;
+}
+
+.usage-bar-detail {
+  font-size: 0.85rem;
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.usage-bar-track {
+  height: 14px;
+  background: #e2e8f0;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.usage-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  border-radius: 7px;
+  transition: width 0.6s ease;
+  min-width: 0;
+}
+
+.usage-warning {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.usage-warning.danger {
+  background: #fed7d7;
+  color: #9b2c2c;
+}
+
+.usage-warning.caution {
+  background: #fefcbf;
+  color: #975a16;
+}
+
+.usage-warning.safe {
+  background: #c6f6d5;
+  color: #276749;
+}
+
+.report-section {
+  margin-bottom: 25px;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.toggle-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #a0aec0;
+  margin-left: 6px;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.recent-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border-left: 4px solid #e2e8f0;
+  background: #f7fafc;
+  transition: all 0.2s ease;
+}
+
+.recent-item:hover {
+  background: #edf2f7;
+}
+
+.recent-item.answered {
+  border-left-color: #48bb78;
+}
+
+.recent-item.unanswered {
+  border-left-color: #ed8936;
+}
+
+.recent-date {
+  min-width: 72px;
+  font-weight: 700;
+  color: #4a5568;
+  font-size: 0.92rem;
+  padding-top: 2px;
+}
+
+.recent-content {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.recent-question {
+  color: #2d3748;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.recent-status {
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status-done {
+  background: #c6f6d5;
+  color: #276749;
+}
+
+.status-pending {
+  background: #feebc8;
+  color: #975a16;
+}
+
+.never-used-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.never-used-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f7fafc;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  transition: background 0.2s ease;
+}
+
+.never-used-item:hover {
+  background: #edf2f7;
+}
+
+.never-used-id {
+  color: #a0aec0;
+  font-weight: 700;
+  min-width: 36px;
+}
+
+.never-used-text {
+  color: #4a5568;
+}
+
+@media (max-width: 600px) {
+  .report-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .report-stat-num {
+    font-size: 1.6rem;
+  }
+
+  .recent-content {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

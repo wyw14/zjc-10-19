@@ -118,7 +118,7 @@ app.get('/api/today', (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ success: false, message: '服务器错�? });
+    res.status(500).json({ success: false, message: '服务器错�? });
   }
 });
 
@@ -151,7 +151,7 @@ app.post('/api/answer', (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ success: false, message: '服务器错�? });
+    res.status(500).json({ success: false, message: '服务器错�? });
   }
 });
 
@@ -216,7 +216,74 @@ app.get('/api/history', (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ success: false, message: '服务器错�? });
+    res.status(500).json({ success: false, message: '服务器错�? });
+  }
+});
+
+app.get('/api/report', (req, res) => {
+  try {
+    const data = readData();
+    const bank = data.questionBank;
+    const answers = data.answers || {};
+
+    const usedQuestionIds = new Set();
+    const answeredQuestionIds = new Set();
+
+    Object.values(answers).forEach(a => {
+      if (a && a.questionId) {
+        usedQuestionIds.add(a.questionId);
+        if (a.answered) {
+          answeredQuestionIds.add(a.questionId);
+        }
+      }
+    });
+
+    const totalQuestions = bank.length;
+    const usedCount = usedQuestionIds.size;
+    const answeredCount = answeredQuestionIds.size;
+    const neverUsedCount = bank.filter(q => !usedQuestionIds.has(q.id)).length;
+
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+    sevenDaysAgo.setHours(0, 0, 0, 0);
+
+    const recentQuestions = [];
+    const dateKeys = Object.keys(answers).sort().reverse();
+    for (const dateStr of dateKeys) {
+      const entryDate = new Date(dateStr + 'T00:00:00');
+      if (entryDate < sevenDaysAgo) break;
+      const entry = answers[dateStr];
+      if (entry && entry.questionId) {
+        const q = bank.find(item => item.id === entry.questionId);
+        recentQuestions.push({
+          date: dateStr,
+          questionId: entry.questionId,
+          question: entry.question,
+          answered: entry.answered,
+          category: q ? q.category || '' : ''
+        });
+      }
+    }
+
+    const neverUsedQuestions = bank.filter(q => !usedQuestionIds.has(q.id));
+
+    const usageRate = totalQuestions > 0 ? Math.round(usedCount / totalQuestions * 100) : 0;
+
+    res.json({
+      success: true,
+      data: {
+        totalQuestions,
+        usedCount,
+        answeredCount,
+        neverUsedCount,
+        usageRate,
+        recentQuestions,
+        neverUsedQuestions
+      }
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: '服务器错误' });
   }
 });
 
@@ -229,13 +296,13 @@ app.get('/api/question-bank', (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ success: false, message: '服务器错�? });
+    res.status(500).json({ success: false, message: '服务器错�? });
   }
 });
 
 app.listen(PORT, () => {
-  console.log(`每日问答后端服务已启�? http://localhost:${PORT}`);
+  console.log(`每日问答后端服务已启�? http://localhost:${PORT}`);
   const data = readData();
   ensureTodayQuestion(data);
-  console.log(`今日问题已准备就�? ${data.currentQuestion.question}`);
+  console.log(`今日问题已准备就�? ${data.currentQuestion.question}`);
 });
